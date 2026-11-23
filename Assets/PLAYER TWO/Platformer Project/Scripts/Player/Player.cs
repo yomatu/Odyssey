@@ -125,17 +125,31 @@ public class Player : Entity<Player>
 
 
       }
+
+
+      
       
       /// <summary>
       /// 在指定方向上平滑移动玩家(匍匐状态的参数)
       /// </summary>
       /// <param name="direction"></param>
       public virtual void CrawlingAccelerate(Vector3 direction) =>
-          Accelerate(direction, stats.current.crawlingTurningSpeed, stats.current.crawlingAcceleration, stats.current.crawlingTopSpeed);
+          Accelerate(direction, stats.current.crawlingTurningSpeed, 
+          stats.current.crawlingAcceleration, stats.current.crawlingTopSpeed);
      
 
+    /// <summary>
+    /// 在后空翻状态中平滑移动玩家(后空翻参数)
+    /// </summary>
+    /// <param name="direction">相机方向</param>
+    public virtual void BackflipAcceleration() 
+    {
+        var direction = inputs.GetMovementCameraDirection();
+        Accelerate(direction,stats.current.backflipTurningDrag,
+        stats.current.backflipAirAcceleration,
+        stats.current.backflipTopSpeed);
 
-
+    }
 
       /// <summary>
       /// 平滑减速(使用decleration参数)
@@ -143,6 +157,8 @@ public class Player : Entity<Player>
       /// <param name="deceleration"></param>
 
       public virtual void Decelerate() => Decelerate(stats.current.decleration);
+
+    
 
 
       /// <summary>
@@ -243,11 +259,31 @@ public class Player : Entity<Player>
 
         /// <summary>
         /// 判断玩家是否可以起立
-        /// 通过spherecast检测头顶是否有障碍物
+        /// 通过SphereCast检测头顶是否有障碍物
         /// </summary>
         /// <returns></returns>
         public virtual bool canStandUp() => !SphereCast(Vector3.up,originalHeight);
 
+        /// <summary>
+        /// 后空翻
+        /// </summary>
+
+        public virtual void Backflip(float force)
+        {
+            if (stats.current.canBackflip && !holding)
+            {
+                //上跳力
+                verticalVelocity = Vector3.up * stats.current.backflipJumpHeight;
+
+                //向后退力
+                lateralVelocity = -transform.forward * force; 
+                //切换到后空翻状态
+                states.Change<BackflipPlayerState>();
+                //触发后空翻事件
+                playerEvents.OnBackflip?.Invoke();
+            }
+            
+        }
 
 
       /// <summary>
@@ -256,6 +292,13 @@ public class Player : Entity<Player>
       /// </summary>
       public virtual void ResetJumps() => jumpCounter = 0;  
       
+
+/// <summary>
+/// 设置玩家的跳跃次数为指定值(特殊用途)
+/// </summary>
+/// <param name="amount"></param>
+     public virtual void SetJump(int amount) => jumpCounter = amount;
+
       
       /// <summary>
       /// 如果玩家不在地面上,切换到下落状态

@@ -61,8 +61,10 @@ public class PlayerInputManager : MonoBehaviour
     //没有关联.可能是isground的判定出了问题?
     protected virtual void Update()
     {
+        //使用`WasReleasedThisFrame()` 记录跳跃缓冲，
+        // 应使用`WasPressedThisFrame()` ，否则实际是在松开跳跃键时触发。
         //记录跳跃按下时间,用于实现跳跃缓冲
-        if (m_jump.WasReleasedThisFrame())
+        if (m_jump.WasPressedThisFrame())
         {
             m_lastJumpTime = Time.time;
         }
@@ -113,6 +115,16 @@ public class PlayerInputManager : MonoBehaviour
         }
 
         return m_look.activeControl.device.name.Equals(k_mouseDeviceName);
+    }
+
+
+/// <summary>
+/// 临时锁定移动方向(防止玩家在锁定时间内移动)
+/// </summary>
+/// <param name="duration">锁定时间(单位:秒)</param>
+    public virtual void LockMovementDirection(float duration = 0.25f)
+    {
+        m_movementDirectionUnlockTime = Time.time + duration;
     }
 
 

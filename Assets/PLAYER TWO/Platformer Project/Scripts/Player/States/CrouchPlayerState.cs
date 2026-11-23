@@ -38,20 +38,20 @@ public class CrouchPlayerState : PlayerState
         player.SnapToGround();
         //下落
         player.Fall();
-    
+
         // 应用下蹲的摩擦力,逐渐减速,直到停止移动
         player.Decelerate(player.stats.current.crouchFriction);
-    
+
         // 处理移动输入
         // 获取玩家输入的移动方向(相对于世界,不考虑摄像机)
         var inputDirection = player.inputs.GetMovementDirection();
 
         //     处理蹲伏和爬行输入
         // 如果玩家按下蹲伏键,或者玩家被障碍阻挡不能站起来
-        if(player.inputs.GetCrouchAndCraw()||!player.canStandUp())
+        if (player.inputs.GetCrouchAndCraw() || !player.canStandUp())
         {
             //1.玩家有方向输入.并且角色手上没有拿东西
-            if(inputDirection.sqrMagnitude>0 && !player.holding)
+            if (inputDirection.sqrMagnitude > 0 && !player.holding)
             {
                 //如果速度为0 -> 进入爬行状态(从蹲姿转换成爬行移动)
                 {
@@ -59,21 +59,21 @@ public class CrouchPlayerState : PlayerState
                 }
             }
             //2.玩家在下蹲状态按下"跳跃键" -> 执行后空翻
-            else if(player.inputs.GetJumpDown())
+            else if (player.inputs.GetJumpDown())
             {
-                //player.Backflip(player.stats.current.backflipBackwardForce);
-            }
-            else
-            {
-                //如果玩家松开下蹲键.且角色可以站起来 -> 切换为 Idle 状态
-                player.states.Change<IdlePlayerState>();
+                player.Backflip(player.stats.current.backflipBackwardForce);
             }
 
 
         }
+        else
+        {
+            //如果玩家松开下蹲键.且角色可以站起来 -> 切换为 Idle 状态
+            player.states.Change<IdlePlayerState>();
+        }
 
 
-       } 
+    }
 
     /// <summary>
     /// 碰撞检测逻辑(此状态下没有额外逻辑)
@@ -83,7 +83,7 @@ public class CrouchPlayerState : PlayerState
     /// <param name="other"></param>
     public override void OnContact(Player player, Collider other)
     {
-        
+
     }
 
 }

@@ -80,4 +80,24 @@ public class PlayerStats : EntityStats<PlayerStats>
     public float crawlingTurningSpeed = 3f;     //爬行时的转向速度
 
 
+        //------------------{后空翻}------------------//
+        [Header("Backflip Stats")]
+
+        public bool canBackflip = true; //是否允许后空翻    
+        public bool backflipLockMovement = true; //是否锁定后空翻时的移动方向
+
+        public float backflipAirAcceleration = 12f; //后空翻时的空中加速度
+
+        public float backflipTurningDrag = 2.5f; //后空翻时的转向阻力
+        
+        public float backflipTopSpeed = 7.5f; //后空翻时的最大速度
+
+        public float backflipJumpHeight = 12f; //后空翻时的跳跃高度
+
+        public float backflipGravity = 35f; //后空翻时的重力加速度
+
+        public float backflipBackwardForce = 4f; //后空翻时的向后推力
+
+        public float backflipBackwardTurnForce = 8f; //后空翻时的向后转向力
+
 }

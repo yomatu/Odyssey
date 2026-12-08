@@ -100,4 +100,19 @@ public class PlayerStats : EntityStats<PlayerStats>
 
         public float backflipBackwardTurnForce = 8f; //后空翻时的向后转向力
 
+
+
+    //------------------{冲刺/疾跑}------------------//
+    [Header("Dash Stats")]
+
+    public bool canAirDash = true; //是否允许在空中冲刺
+    public bool canGroundDash = true; //是否允许在地面上冲刺
+
+    public float dashForce = 25f; //冲刺时的推力
+    public float dashDuration = 0.3f; //冲刺持续时间
+
+    public float groundDashCooldown = 0.5f; //地面冲刺冷却时间
+
+    public float allowedAirDashes = 1; //允许的空中冲刺次数
+
 }

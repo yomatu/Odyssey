@@ -43,7 +43,10 @@ public class FallPlayerState : PlayerState
             
         //空中可跳跃
         player.Jump();
-
+        
+        //空中冲刺处理
+        player.Dash();
+        
         //如果落地 -> 切换到 Idle 状态
         if (player.isGrounded)
         {

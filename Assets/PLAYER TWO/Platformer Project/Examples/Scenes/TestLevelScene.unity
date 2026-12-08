@@ -90927,41 +90927,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7120653938169883913, guid: eb0f77ac3ce65a04db54ff55e59b0815,
-        type: 3}
-      propertyPath: states.Array.size
-      value: 17
-      objectReference: {fileID: 0}
-    - target: {fileID: 7120653938169883913, guid: eb0f77ac3ce65a04db54ff55e59b0815,
-        type: 3}
-      propertyPath: 'states.Array.data[11]'
-      value: IdlePlayerState
-      objectReference: {fileID: 0}
-    - target: {fileID: 7120653938169883913, guid: eb0f77ac3ce65a04db54ff55e59b0815,
-        type: 3}
-      propertyPath: 'states.Array.data[12]'
-      value: IdlePlayerState
-      objectReference: {fileID: 0}
-    - target: {fileID: 7120653938169883913, guid: eb0f77ac3ce65a04db54ff55e59b0815,
-        type: 3}
-      propertyPath: 'states.Array.data[13]'
-      value: IdlePlayerState
-      objectReference: {fileID: 0}
-    - target: {fileID: 7120653938169883913, guid: eb0f77ac3ce65a04db54ff55e59b0815,
-        type: 3}
-      propertyPath: 'states.Array.data[14]'
-      value: IdlePlayerState
-      objectReference: {fileID: 0}
-    - target: {fileID: 7120653938169883913, guid: eb0f77ac3ce65a04db54ff55e59b0815,
-        type: 3}
-      propertyPath: 'states.Array.data[15]'
-      value: IdlePlayerState
-      objectReference: {fileID: 0}
-    - target: {fileID: 7120653938169883913, guid: eb0f77ac3ce65a04db54ff55e59b0815,
-        type: 3}
-      propertyPath: 'states.Array.data[16]'
-      value: BackflipPlayerState
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

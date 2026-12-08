@@ -32,6 +32,12 @@ public class Player : Entity<Player>
      
      /// <summary> 玩家已跳跃的次数（用于多段跳） </summary>
     public int jumpCounter { get; protected set; }
+
+     /// <summary> 玩家已空中冲刺的次数（用于多段冲刺） </summary>
+    public int airDashCounter { get; protected set; }
+
+     /// <summary> 最后一次冲刺的时间 </summary>    
+    public float lastDashTime { get; protected set; }
      
      
      /// <summary> 玩家是否在水中 </summary>
@@ -64,7 +70,11 @@ public class Player : Entity<Player>
          InitializeHealth();
          InitializeTag();
          //监听落地事件,重置跳跃/空中技能次数
-         entityEvents.OnGroundEnter.AddListener(()=> {ResetJumps();});
+         entityEvents.OnGroundEnter.AddListener(()=> 
+         {
+            ResetJumps();
+            ResetAirDash();
+            });
          
     }
     
@@ -284,6 +294,43 @@ public class Player : Entity<Player>
             }
             
         }
+
+    /// <summary>
+    /// 重置空中冲刺次数(回到0,常用于落地时)
+    /// </summary>
+    public virtual void ResetAirDash() => airDashCounter = 0;
+
+
+    
+
+
+    /// <summary>
+    /// 冲刺处理(地面冲刺,空中冲刺)
+    /// </summary>
+    public virtual void Dash()
+    {
+        //是否可以进行空中冲刺
+       var canAirDash = stats.current.canAirDash&&
+       !isGrounded && airDashCounter < stats.current.allowedAirDashes;
+
+       //是否可以进行地面冲刺(冷却结束)
+       var canGroundDash = stats.current.canGroundDash&&
+       isGrounded && Time.time - lastDashTime > stats.current.groundDashCooldown;
+
+        //如果按下冲刺键,且符合条件
+        if(inputs.GetDashDown() && (canAirDash || canGroundDash))
+        {
+           if(!isGrounded) airDashCounter++; //空中冲刺次数增加
+
+            lastDashTime = Time.time; //记录冲刺时间
+
+            states.Change<DashPlayerState>();//切换到冲刺状态
+
+        }
+
+
+    }
+
 
 
       /// <summary>

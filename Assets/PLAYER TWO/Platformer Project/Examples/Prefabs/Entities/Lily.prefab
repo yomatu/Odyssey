@@ -2255,6 +2255,8 @@ MonoBehaviour:
   - IdlePlayerState
   - IdlePlayerState
   - BackflipPlayerState
+  - IdlePlayerState
+  - DashPlayerState
 --- !u!114 &5420656151754413419
 MonoBehaviour:
   m_ObjectHideFlags: 0

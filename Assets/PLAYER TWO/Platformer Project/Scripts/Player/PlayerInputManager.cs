@@ -32,6 +32,7 @@ public class PlayerInputManager : MonoBehaviour
     protected InputAction m_look;
     protected InputAction m_jump;
     protected InputAction m_crouch;
+    protected InputAction m_dash;
 
 
     //主摄像机引用, 用于计算相对移动方向
@@ -84,6 +85,7 @@ public class PlayerInputManager : MonoBehaviour
         m_look = actions["Look"];
         m_jump = actions["Jump"];
         m_crouch = actions["Crouch"];
+        m_dash = actions["Dash"];
     } 
 
     /// <summary>
@@ -220,6 +222,7 @@ public class PlayerInputManager : MonoBehaviour
 
     public virtual bool GetJumpUp() => m_jump.WasReleasedThisFrame();
 
+    public virtual bool GetDashDown() => m_dash.WasPressedThisFrame();
     public virtual bool GetCrouchAndCraw() => m_crouch.IsPressed();
 
 }
